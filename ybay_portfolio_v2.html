@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marc Gabriel Ybay — Backend & UI/UX Developer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --bg2: #edeae0;
+      --ink: #1a1714;
+      --ink2: #3d3a34;
+      --muted: #9a9488;
+      --border: #d8d3c8;
+      --surface: #ffffff;
+      --accent: #e84b2e;
+      --accent2: #2b5ce6;
+      --accent3: #1a1714;
+      --warm: #f0e8d8;
+      --code-bg: #1a1714;
+      --code-text: #a8d8a0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+      mix-blend-mode: multiply;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 56px;
+      background: rgba(245, 242, 235, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--bg) !important;
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 13px !important;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent) !important;
+      color: #fff !important;
+      transform: scale(1.04);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 160px 56px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Textured paper grain */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Low opacity background grid */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-position: center bottom;
+      background-size: 60px 60px;
+      opacity: 0.45;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at center, black 10%, transparent 70%);
+      mask-image: radial-gradient(circle at center, black 10%, transparent 70%);
+      z-index: 0;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      background: rgba(232, 75, 46, 0.08);
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(232, 75, 46, 0.2);
+    }
+
+    .hero h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(54px, 6.5vw, 90px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -3px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -2px;
+    }
+
+    .hero-sub {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(36px, 4vw, 60px);
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 36px;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      color: var(--ink2);
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(232, 75, 46, 0.28);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 12px 26px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    /* HERO RIGHT — Split identity card */
+    .hero-right {
+      position: relative;
+    }
+
+    .identity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(26, 23, 20, 0.1), 0 4px 16px rgba(26, 23, 20, 0.06);
+      animation: floatCard 5s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-0.5deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(0.5deg);
+      }
+    }
+
+    .card-top {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .card-half {
+      padding: 24px;
+      background: var(--surface);
+    }
+
+    .card-half:first-child {
+      background: var(--code-bg);
+      border-radius: 12px 0 0 0;
+    }
+
+    .card-half:last-child {
+      border-radius: 0 12px 0 0;
+    }
+
+    .card-role-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card-half:first-child .card-role-label {
+      color: var(--code-text);
+    }
+
+    .card-half:last-child .card-role-label {
+      color: var(--accent2);
+    }
+
+    .card-role-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .card-half:first-child .card-role-title {
+      color: #fff;
+    }
+
+    .card-half:last-child .card-role-title {
+      color: var(--ink);
+    }
+
+    /* Code snippet inside card */
+    .code-snippet {
+      margin-top: 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #6b8f68;
+    }
+
+    .code-snippet .kw {
+      color: #c792ea;
+    }
+
+    .code-snippet .fn {
+      color: var(--code-text);
+    }
+
+    .code-snippet .str {
+      color: #f78c6c;
+    }
+
+    .code-snippet .cm {
+      color: #546e7a;
+    }
+
+    .design-preview {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .design-bar {
+      height: 8px;
+      border-radius: 100px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .design-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent2), #7b61ff);
+      animation: barGrow 1.5s ease both;
+    }
+
+    @keyframes barGrow {
+      from {
+        width: 0;
+      }
+    }
+
+    .design-palette {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    .card-bottom {
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-location {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a9e6e;
+      background: rgba(26, 158, 110, 0.1);
+      padding: 6px 12px;
+      border-radius: 100px;
+    }
+
+    .card-avail::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #1a9e6e;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    /* ── DUAL SKILLS ── */
+    #skills {
+      padding: 100px 56px;
+    }
+
+    .skills-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 60px;
+      gap: 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h2.display {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.0;
+      color: var(--ink);
+    }
+
+    h2.display em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -1px;
+    }
+
+    .skills-desc {
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .skills-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .skill-col {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .skill-col-header {
+      padding: 30px 32px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .skill-col.backend .skill-col-header {
+      background: var(--code-bg);
+    }
+
+    .skill-col.design .skill-col-header {
+      background: var(--accent2);
+    }
+
+    .skill-col-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .skill-col.backend .skill-col-icon {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .skill-col.design .skill-col-icon {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .skill-col-htext h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .skill-col-htext p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 2px;
+    }
+
+    .skill-col-body {
+      background: var(--surface);
+      padding: 28px 32px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-row-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-row-name .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .backend .dot {
+      background: var(--code-text);
+    }
+
+    .design .dot {
+      background: var(--accent2);
+    }
+
+    .skill-level {
+      display: flex;
+      gap: 4px;
+    }
+
+    .level-pip {
+      width: 20px;
+      height: 5px;
+      border-radius: 100px;
+      background: var(--border);
+    }
+
+    .level-pip.filled.b {
+      background: var(--code-text);
+    }
+
+    .level-pip.filled.d {
+      background: var(--accent2);
+    }
+
+    /* ── PROJECT ── */
+    #projects {
+      padding: 100px 56px;
+      background: var(--ink);
+    }
+
+    #projects .section-eyebrow {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    #projects h2.display {
+      color: #fff;
+    }
+
+    #projects h2.display em {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .project-featured {
+      margin-top: 60px;
+      background: var(--surface);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .project-visual {
+      background: var(--code-bg);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 160, 0.12) 0%, transparent 70%);
+    }
+
+    .code-window {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.8;
+      flex: 1;
+      margin-top: 20px;
+    }
+
+    .code-window .cm {
+      color: #546e7a;
+    }
+
+    .code-window .kw {
+      color: #c792ea;
+    }
+
+    .code-window .fn {
+      color: #82aaff;
+    }
+
+    .code-window .str {
+      color: #c3e88d;
+    }
+
+    .code-window .num {
+      color: #f78c6c;
+    }
+
+    .code-window .cls {
+      color: #ffcb6b;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .window-dots .r {
+      background: #ff5f57;
+    }
+
+    .window-dots .y {
+      background: #ffbd2e;
+    }
+
+    .window-dots .g {
+      background: #28c840;
+    }
+
+    .project-info {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(26, 158, 110, 0.1);
+      color: #1a9e6e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.08em;
+      width: fit-content;
+    }
+
+    .project-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    .project-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .project-desc {
+      color: var(--ink2);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .ptag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--ink2);
+      background: var(--bg);
+    }
+
+    .ptag.accent {
+      border-color: rgba(232, 75, 46, 0.3);
+      color: var(--accent);
+      background: rgba(232, 75, 46, 0.06);
+    }
+
+    .ptag.blue {
+      border-color: rgba(43, 92, 230, 0.3);
+      color: var(--accent2);
+      background: rgba(43, 92, 230, 0.06);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      padding: 100px 56px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .process-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .process-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(26, 23, 20, 0.1);
+    }
+
+    .process-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -3px;
+    }
+
+    .process-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .process-card h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .process-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* COLOR STRIPE on hover */
+    .process-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .process-card:nth-child(1)::after {
+      background: var(--accent);
+    }
+
+    .process-card:nth-child(2)::after {
+      background: var(--accent2);
+    }
+
+    .process-card:nth-child(3)::after {
+      background: #1a9e6e;
+    }
+
+    .process-card:nth-child(4)::after {
+      background: #f5a623;
+    }
+
+    .process-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ── CERTS ── */
+    #certs {
+      padding: 100px 56px;
+      background: var(--bg2);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 60px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cert-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(26, 23, 20, 0.08);
+    }
+
+    .cert-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .cert-info {
+      flex: 1;
+    }
+
+    .cert-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .cert-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-meta span {
+      color: var(--border);
+    }
+
+    .cert-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--bg2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      padding: 100px 56px;
+    }
+
+    .edu-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 60px;
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .edu-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .edu-item {
+      position: relative;
+      padding: 0 0 48px 40px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .edu-period {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      padding-top: 4px;
+    }
+
+    .edu-details {}
+
+    .edu-school {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .edu-degree {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-bottom: 10px;
+    }
+
+    .edu-strand {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg2);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 100px 56px;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(232, 75, 46, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #contact .section-eyebrow {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .contact-big {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      color: #fff;
+      line-height: 1.0;
+      margin-bottom: 28px;
+    }
+
+    .contact-big em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .contact-sub {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .contact-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateX(6px);
+    }
+
+    .contact-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-card-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .contact-card-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      font-family: 'Clash Display', sans-serif;
+    }
+
+    .contact-card-arrow {
+      margin-left: auto;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 18px;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .contact-card:hover .contact-card-arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 26px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    footer .f-accent {
+      color: var(--accent);
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CASE STUDY STYLES ── */
+    .case-study {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .case-header {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .case-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.07);
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid;
+      margin-bottom: 10px;
+      width: fit-content;
+      letter-spacing: 0.06em;
+    }
+
+    .case-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .case-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 4px;
+    }
+
+    .case-role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 0;
+    }
+
+    .mockup-wrap {
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .mb-dot.r {
+      background: #ff5f57;
+    }
+
+    .mb-dot.y {
+      background: #ffbd2e;
+    }
+
+    .mb-dot.g {
+      background: #28c840;
+    }
+
+    .mb-url {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.25);
+      margin-left: 8px;
+    }
+
+    .case-info {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .case-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .case-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.75;
+    }
+
+    .case-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .case-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px;
+      }
+
+      .case-num {
+        font-size: 36px;
+      }
+
+      .case-role-pills {
+        justify-content: flex-start;
+      }
+
+      .case-body {
+        grid-template-columns: 1fr;
+      }
+
+      .mockup-wrap {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .case-info {
+        padding: 28px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 110px 24px 60px;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      section,
+      #skills,
+      #projects,
+      #process,
+      #certs,
+      #education,
+      #contact {
+        padding: 72px 24px;
+      }
+
+      .skills-dual {
+        grid-template-columns: 1fr;
+      }
+
+      .project-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        min-height: 280px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .certs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .edu-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 20px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-dot"></div>
+      Marc Gabriel Ybay
+    </div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#certs">Certs</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="mailto:marcgabrielybay@gmail.com" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-eyebrow">⚡ Available for Opportunities</div>
+      <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px;">Marc Gabriel Ybay</div>
+      <h1>Backend &<br><em>UI/UX</em></h1>
+      <div class="hero-sub">Developer.</div>
+      <p class="hero-desc">
+        I'm an aspiring developer building systems that run flawlessly <em>and</em> look great.
+        Currently exploring everything from backend logic to clean user interfaces as I hone my craft
+        at FEU Institute of Technology, Manila.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-solid">View My Work ↓</a>
+        <a href="#contact" class="btn-outline">Let's Talk →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="skills-header reveal">
+      <div>
+        <div class="section-eyebrow">01 — Expertise</div>
+        <h2 class="display">Full-Stack<br><em>Capabilities</em></h2>
+      </div>
+      <p class="skills-desc">
+        Two disciplines, one developer. I bring backend rigor and design thinking together —
+        because great products need both.
+      </p>
+    </div>
+
+    <div class="skills-dual reveal">
+      <!-- Category 1: Programming Languages -->
+      <div class="skill-col backend">
+        <div class="skill-col-header">
+          <div class="skill-col-icon">💻</div>
+          <div class="skill-col-htext">
+            <h3>Programming Languages</h3>
+            <p>Core syntax &amp; backend/frontend logic</p>
+          </div>
+        </div>
+        <div class="skill-col-body">
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>HTML</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>CSS</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>JavaScript</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>PHP</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Python</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>MySQL / SQL</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>C++ / Java</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Design -->
+      <div class="skill-col design">
+        <div class="skill-col-header">
+          <div class="skill-col-icon">🎨</div>
+          <div class="skill-col-htext">
+            <h3>Web &amp; Interface Design</h3>
+            <p>Research, prototyping, visual craft</p>
+          </div>
+        </div>
+        <div class="skill-col-body">
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>User Research &amp; Analysis</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Wireframing &amp; Prototyping</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Information Architecture</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Usability Testing</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 3: AI & Systems Engineering -->
+      <div class="skill-col backend">
+        <div class="skill-col-header">
+          <div class="skill-col-icon">🧠</div>
+          <div class="skill-col-htext">
+            <h3>AI &amp; Systems Engineering</h3>
+            <p>Model training, intelligent solutions</p>
+          </div>
+        </div>
+        <div class="skill-col-body">
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>NLP &amp; Intent Classification</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Model Training &amp; Optimization</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Intelligent System Design</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>SAP S/4 HANA</div>
+            <div class="skill-level">
+              <div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip filled b"></div><div class="level-pip b"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 4: Tools & Infrastructure -->
+      <div class="skill-col design">
+        <div class="skill-col-header">
+          <div class="skill-col-icon">🛠️</div>
+          <div class="skill-col-htext">
+            <h3>Tools &amp; Infrastructure</h3>
+            <p>Networking, APIs, integrations</p>
+          </div>
+        </div>
+        <div class="skill-col-body">
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Git / Version Control</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Firebase / BaaS</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>REST APIs</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-name"><div class="dot"></div>Cisco / Networking</div>
+            <div class="skill-level">
+              <div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip filled d"></div><div class="level-pip d"></div><div class="level-pip d"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS — 3 CASE STUDIES -->
+  <section id="projects" style="background: var(--ink);">
+    <div class="section-eyebrow reveal" style="color:rgba(255,255,255,0.35);">02 — Case Studies</div>
+    <h2 class="display reveal" style="color:#fff; margin-top:10px; margin-bottom:16px;">Projects &<br><em>Case
+        Studies</em></h2>
+    <p class="reveal" style="color:rgba(255,255,255,0.4); font-size:15px; margin-bottom:72px; max-width:560px;">Three
+      full-stack systems — each with a real problem, a designed solution, and a working UI built from the ground up.</p>
+
+    <!-- ── CASE STUDY 1: TAMSCHED ── -->
+    <div class="case-study reveal">
+      <div class="case-header">
+        <div class="case-num">01</div>
+        <div class="case-meta">
+          <div class="case-badge"
+            style="background:rgba(0,229,160,0.12); color:#00e5a0; border-color:rgba(0,229,160,0.25);">● Active
+            2024–2026</div>
+          <div class="case-title">TamSched</div>
+          <div class="case-subtitle">AI-Powered Scheduling System with NLP Backend</div>
+        </div>
+        <div class="case-role-pills">
+          <span class="role-pill">Backend Developer</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="mockup-wrap" style="background:#0d1117;">
+          <div class="mockup-bar">
+            <span class="mb-dot r"></span><span class="mb-dot y"></span><span class="mb-dot g"></span>
+            <span class="mb-url">tamsched.app / dashboard</span>
+          </div>
+          <img src="SampleWorks/tamsched.png" alt="TamSched mockup" style="width:100%; display:block; height:auto; object-fit: cover;" />
+        </div>
+        <div class="case-info">
+          <div class="case-section-label">Problem</div>
+          <p class="case-text">Students struggled to manage overlapping class schedules and room bookings, leading to
+            conflicts and wasted time coordinating manually.</p>
+          <div class="case-section-label" style="margin-top:20px;">Solution</div>
+          <p class="case-text">Built an NLP-powered scheduling engine that understands natural language requests,
+            classifies intent across 12 categories, and suggests optimal slots — learning continuously from real
+            interactions.</p>
+          <div class="case-pills">
+            <span class="ptag accent">Python</span>
+            <span class="ptag blue">NLP</span>
+            <span class="ptag blue">Intent Classification</span>
+            <span class="ptag accent">Fine-Tuning</span>
+            <span class="ptag">MySQL</span>
+            <span class="ptag">Continuous Training</span>
+          </div>
+          <a href="#contact" class="project-link" style="margin-top:20px;display:inline-flex;">Discuss →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CASE STUDY 2: SELFCARE ── -->
+    <div class="case-study reveal" style="margin-top:60px;">
+      <div class="case-header">
+        <div class="case-num">02</div>
+        <div class="case-meta">
+          <div class="case-badge"
+            style="background:rgba(232,75,46,0.12);color:#e84b2e;border-color:rgba(232,75,46,0.3);">● Completed Project
+          </div>
+          <div class="case-title">SelfCare</div>
+          <div class="case-subtitle">Mental Health & Wellness App</div>
+        </div>
+        <div class="case-role-pills">
+          <span class="role-pill">Web Developer</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="mockup-wrap" style="background:#f5f2eb;">
+          <div class="mockup-bar" style="background:#e8e4db;border-bottom:1px solid #d5ceb8;">
+            <span class="mb-dot r"></span><span class="mb-dot y"></span><span class="mb-dot g"></span>
+            <span class="mb-url" style="color:#8c826b;">selfcare.app / home</span>
+          </div>
+          <img src="SampleWorks/selfcare.png" alt="SelfCare mockup" style="width:100%; display:block; height:auto; object-fit: cover;" />
+        </div>
+        <div class="case-info">
+          <div class="case-section-label">Problem</div>
+          <p class="case-text">People often struggle to maintain consistency in tracking their emotional well-being due to overly complex or clinical-feeling applications that discourage daily use.</p>
+          <div class="case-section-label" style="margin-top:20px;">Solution</div>
+          <p class="case-text">Designed and developed a soothing, minimalist application that encourages daily mood tracking and journaling. It features gentle reminders, insightful wellness patterns, and an extremely friction-free user experience.</p>
+          <div class="case-pills">
+            <span class="ptag blue">PHP</span>
+            <span class="ptag accent">HTML</span>
+            <span class="ptag">CSS</span>
+            <span class="ptag blue">JavaScript</span>
+          </div>
+          <a href="#contact" class="project-link" style="margin-top:20px;display:inline-flex;">Discuss →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CASE STUDY 3: LGU DISASTER RISK MANAGEMENT ── -->
+    <div class="case-study reveal" style="margin-top:60px;">
+      <div class="case-header">
+        <div class="case-num">03</div>
+        <div class="case-meta">
+          <div class="case-badge"
+            style="background:rgba(239,68,68,0.12);color:#f87171;border-color:rgba(239,68,68,0.3);">● Concept Project
+          </div>
+          <div class="case-title">BantayLGU</div>
+          <div class="case-subtitle">LGU Disaster Risk Management System</div>
+        </div>
+        <div class="case-role-pills">
+          <span class="role-pill">Web Developer</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="mockup-wrap" style="background:#0f1117;">
+          <div class="mockup-bar" style="background:#191d2a;border-bottom:1px solid #2a2f45;">
+            <span class="mb-dot r"></span><span class="mb-dot y"></span><span class="mb-dot g"></span>
+            <span class="mb-url" style="color:#6b7599;">bantaylgu.gov.ph / operations</span>
+          </div>
+          <svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"
+            style="width:100%;display:block;background:#0f1117;">
+            <rect x="0" y="0" width="52" height="440" fill="#0a0d14" />
+            <text x="26" y="30" fill="#ef4444" font-family="monospace" font-size="16" text-anchor="middle">🛡</text>
+            <text x="26" y="80" fill="#4a5070" font-family="monospace" font-size="14" text-anchor="middle">⊞</text>
+            <text x="26" y="116" fill="#ef4444" font-family="monospace" font-size="14" text-anchor="middle">⚠</text>
+            <text x="26" y="152" fill="#4a5070" font-family="monospace" font-size="14" text-anchor="middle">🗺</text>
+            <text x="26" y="188" fill="#4a5070" font-family="monospace" font-size="14" text-anchor="middle">📢</text>
+            <text x="26" y="224" fill="#4a5070" font-family="monospace" font-size="14" text-anchor="middle">👥</text>
+            <text x="26" y="260" fill="#4a5070" font-family="monospace" font-size="14" text-anchor="middle">📊</text>
+            <rect x="0" y="108" width="52" height="36" fill="#ef4444" fill-opacity="0.1" />
+            <rect x="0" y="108" width="3" height="36" fill="#ef4444" />
+            <rect x="52" y="0" width="668" height="44" fill="#13161f" />
+            <text x="68" y="17" fill="#6b7599" font-family="monospace" font-size="9" letter-spacing="2">BANTAY LGU ·
+              OPERATIONS CENTER</text>
+            <text x="68" y="33" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="bold">Disaster Risk
+              Management</text>
+            <rect x="520" y="12" width="120" height="22" rx="4" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444"
+              stroke-width="0.5" stroke-opacity="0.4" />
+            <text x="580" y="27" fill="#ef4444" font-family="monospace" font-size="9" text-anchor="middle"
+              font-weight="bold">⚠ ALERT LEVEL 2 ACTIVE</text>
+            <text x="660" y="27" fill="#4a5070" font-family="monospace" font-size="9">14:32:07</text>
+            <!-- Map panel -->
+            <rect x="60" y="52" width="310" height="220" rx="6" fill="#13161f" stroke="#2a2f45" stroke-width="1" />
+            <text x="76" y="72" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">Risk Map —
+              Quezon City</text>
+            <text x="330" y="72" fill="#ef4444" font-family="monospace" font-size="9">LIVE</text>
+            <rect x="68" y="82" width="294" height="180" rx="4" fill="#0d1018" />
+            <line x1="68" y1="112" x2="362" y2="112" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="68" y1="142" x2="362" y2="142" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="68" y1="172" x2="362" y2="172" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="68" y1="202" x2="362" y2="202" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="128" y1="82" x2="128" y2="262" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="188" y1="82" x2="188" y2="262" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="248" y1="82" x2="248" y2="262" stroke="#1e2338" stroke-width="0.5" />
+            <line x1="308" y1="82" x2="308" y2="262" stroke="#1e2338" stroke-width="0.5" />
+            <circle cx="150" cy="150" r="32" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="1"
+              stroke-opacity="0.4" />
+            <circle cx="150" cy="150" r="16" fill="#ef4444" fill-opacity="0.3" />
+            <text x="150" y="154" fill="#ef4444" font-family="monospace" font-size="8" text-anchor="middle">HIGH</text>
+            <circle cx="260" cy="120" r="24" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1"
+              stroke-opacity="0.4" />
+            <text x="260" y="124" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">MED</text>
+            <circle cx="320" cy="220" r="18" fill="#22c55e" fill-opacity="0.12" stroke="#22c55e" stroke-width="1"
+              stroke-opacity="0.3" />
+            <text x="320" y="224" fill="#22c55e" font-family="monospace" font-size="8" text-anchor="middle">LOW</text>
+            <rect x="195" y="170" width="12" height="12" rx="2" fill="#3b82f6" />
+            <text x="201" y="179" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">E</text>
+            <rect x="100" y="210" width="12" height="12" rx="2" fill="#3b82f6" />
+            <text x="106" y="219" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">E</text>
+            <circle cx="80" cy="252" r="4" fill="#ef4444" fill-opacity="0.7" />
+            <text x="88" y="255" fill="#6b7599" font-family="monospace" font-size="8">High Risk</text>
+            <circle cx="136" cy="252" r="4" fill="#f59e0b" fill-opacity="0.7" />
+            <text x="144" y="255" fill="#6b7599" font-family="monospace" font-size="8">Medium</text>
+            <rect x="190" y="248" width="8" height="8" rx="1" fill="#3b82f6" />
+            <text x="202" y="255" fill="#6b7599" font-family="monospace" font-size="8">Evacuation</text>
+            <!-- Incidents -->
+            <rect x="378" y="52" width="195" height="220" rx="6" fill="#13161f" stroke="#2a2f45" stroke-width="1" />
+            <text x="392" y="72" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">Active
+              Incidents</text>
+            <rect x="550" y="60" width="16" height="16" rx="4" fill="#ef4444" fill-opacity="0.2" />
+            <text x="558" y="71" fill="#ef4444" font-family="monospace" font-size="8" text-anchor="middle">3</text>
+            <rect x="386" y="80" width="179" height="42" rx="4" fill="#1a0d0d" stroke="#ef4444" stroke-width="0.5"
+              stroke-opacity="0.5" />
+            <rect x="386" y="80" width="3" height="42" rx="1" fill="#ef4444" />
+            <text x="396" y="95" fill="#ef4444" font-family="monospace" font-size="8" font-weight="bold">⚠ FLOOD —
+              Barangay 14</text>
+            <text x="396" y="107" fill="#6b7599" font-family="monospace" font-size="8">Reported 13:45 · 42
+              affected</text>
+            <text x="396" y="118" fill="#f87171" font-family="monospace" font-size="7">Rescue team dispatched</text>
+            <rect x="386" y="128" width="179" height="42" rx="4" fill="#1a140a" stroke="#f59e0b" stroke-width="0.5"
+              stroke-opacity="0.5" />
+            <rect x="386" y="128" width="3" height="42" rx="1" fill="#f59e0b" />
+            <text x="396" y="143" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="bold">⚡ POWER
+              OUTAGE</text>
+            <text x="396" y="155" fill="#6b7599" font-family="monospace" font-size="8">Reported 14:10 · 3 streets</text>
+            <text x="396" y="166" fill="#fbbf24" font-family="monospace" font-size="7">Utility team notified</text>
+            <rect x="386" y="176" width="179" height="42" rx="4" fill="#0a120d" stroke="#22c55e" stroke-width="0.5"
+              stroke-opacity="0.5" />
+            <rect x="386" y="176" width="3" height="42" rx="1" fill="#22c55e" />
+            <text x="396" y="191" fill="#22c55e" font-family="monospace" font-size="8" font-weight="bold">✓ ROAD CLEAR —
+              QC Ave</text>
+            <text x="396" y="203" fill="#6b7599" font-family="monospace" font-size="8">Resolved 14:28 · All clear</text>
+            <text x="396" y="214" fill="#4ade80" font-family="monospace" font-size="7">Incident closed</text>
+            <rect x="386" y="228" width="179" height="32" rx="6" fill="#ef4444" fill-opacity="0.15" stroke="#ef4444"
+              stroke-width="0.5" />
+            <text x="475" y="248" fill="#ef4444" font-family="monospace" font-size="10" text-anchor="middle"
+              font-weight="bold">+ Report Incident</text>
+            <!-- Stats -->
+            <rect x="581" y="52" width="131" height="220" rx="6" fill="#13161f" stroke="#2a2f45" stroke-width="1" />
+            <text x="594" y="72" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">Status</text>
+            <text x="594" y="96" fill="#6b7599" font-family="monospace" font-size="8">EVACUEES</text>
+            <text x="594" y="114" fill="#fff" font-family="monospace" font-size="20" font-weight="bold">248</text>
+            <text x="594" y="130" fill="#6b7599" font-family="monospace" font-size="8">SHELTERS OPEN</text>
+            <text x="594" y="148" fill="#22c55e" font-family="monospace" font-size="20" font-weight="bold">5/7</text>
+            <text x="594" y="164" fill="#6b7599" font-family="monospace" font-size="8">TEAMS DEPLOYED</text>
+            <text x="594" y="182" fill="#f59e0b" font-family="monospace" font-size="20" font-weight="bold">12</text>
+            <text x="594" y="198" fill="#6b7599" font-family="monospace" font-size="8">SMS ALERTS SENT</text>
+            <text x="594" y="216" fill="#3b82f6" font-family="monospace" font-size="18" font-weight="bold">4,832</text>
+            <rect x="590" y="228" width="114" height="32" rx="6" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6"
+              stroke-width="0.5" />
+            <text x="647" y="248" fill="#3b82f6" font-family="monospace" font-size="9" text-anchor="middle"
+              font-weight="bold">📢 Broadcast</text>
+            <!-- Resources -->
+            <rect x="60" y="280" width="310" height="148" rx="6" fill="#13161f" stroke="#2a2f45" stroke-width="1" />
+            <text x="76" y="300" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">Resource
+              Inventory</text>
+            <text x="76" y="322" fill="#6b7599" font-family="monospace" font-size="9">Food Packs</text>
+            <rect x="160" y="313" width="180" height="10" rx="5" fill="#1e2338" />
+            <rect x="160" y="313" width="144" height="10" rx="5" fill="#22c55e" fill-opacity="0.7" />
+            <text x="348" y="322" fill="#22c55e" font-family="monospace" font-size="9">80%</text>
+            <text x="76" y="342" fill="#6b7599" font-family="monospace" font-size="9">Water Supply</text>
+            <rect x="160" y="333" width="180" height="10" rx="5" fill="#1e2338" />
+            <rect x="160" y="333" width="108" height="10" rx="5" fill="#f59e0b" fill-opacity="0.7" />
+            <text x="348" y="342" fill="#f59e0b" font-family="monospace" font-size="9">60%</text>
+            <text x="76" y="362" fill="#6b7599" font-family="monospace" font-size="9">Medical Kits</text>
+            <rect x="160" y="353" width="180" height="10" rx="5" fill="#1e2338" />
+            <rect x="160" y="353" width="54" height="10" rx="5" fill="#ef4444" fill-opacity="0.7" />
+            <text x="348" y="362" fill="#ef4444" font-family="monospace" font-size="9">30%</text>
+            <text x="76" y="382" fill="#6b7599" font-family="monospace" font-size="9">Rescue Boats</text>
+            <rect x="160" y="373" width="180" height="10" rx="5" fill="#1e2338" />
+            <rect x="160" y="373" width="162" height="10" rx="5" fill="#3b82f6" fill-opacity="0.7" />
+            <text x="348" y="382" fill="#3b82f6" font-family="monospace" font-size="9">90%</text>
+            <text x="76" y="402" fill="#6b7599" font-family="monospace" font-size="9">Generators</text>
+            <rect x="160" y="393" width="180" height="10" rx="5" fill="#1e2338" />
+            <rect x="160" y="393" width="90" height="10" rx="5" fill="#a855f7" fill-opacity="0.7" />
+            <text x="348" y="402" fill="#a855f7" font-family="monospace" font-size="9">50%</text>
+            <!-- Activity Log -->
+            <rect x="378" y="280" width="334" height="148" rx="6" fill="#13161f" stroke="#2a2f45" stroke-width="1" />
+            <text x="392" y="300" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="bold">Activity
+              Log</text>
+            <text x="686" y="300" fill="#3b82f6" font-family="monospace" font-size="9">Export</text>
+            <text x="392" y="320" fill="#4a5070" font-family="monospace" font-size="8">14:32</text>
+            <text x="426" y="320" fill="#22c55e" font-family="monospace" font-size="8">SMS broadcast sent to Bgry
+              14</text>
+            <text x="392" y="336" fill="#4a5070" font-family="monospace" font-size="8">14:28</text>
+            <text x="426" y="336" fill="#e2e8f0" font-family="monospace" font-size="8">Road incident QC Ave
+              resolved</text>
+            <text x="392" y="352" fill="#4a5070" font-family="monospace" font-size="8">14:15</text>
+            <text x="426" y="352" fill="#f59e0b" font-family="monospace" font-size="8">Resource resupply
+              requested</text>
+            <text x="392" y="368" fill="#4a5070" font-family="monospace" font-size="8">14:10</text>
+            <text x="426" y="368" fill="#ef4444" font-family="monospace" font-size="8">Power outage reported — 3
+              streets</text>
+            <text x="392" y="384" fill="#4a5070" font-family="monospace" font-size="8">13:58</text>
+            <text x="426" y="384" fill="#e2e8f0" font-family="monospace" font-size="8">Evacuation center 3 opened</text>
+            <text x="392" y="400" fill="#4a5070" font-family="monospace" font-size="8">13:45</text>
+            <text x="426" y="400" fill="#ef4444" font-family="monospace" font-size="8">Flood incident — Bgry 14
+              logged</text>
+            <text x="392" y="416" fill="#4a5070" font-family="monospace" font-size="8">13:30</text>
+            <text x="426" y="416" fill="#e2e8f0" font-family="monospace" font-size="8">Alert Level raised to 2</text>
+          </svg>
+        </div>
+        <div class="case-info">
+          <div class="case-section-label">Problem</div>
+          <p class="case-text">LGU disaster response was fragmented — incident reports came via phone calls, resource
+            tracking was on paper, and evacuation statuses had no real-time visibility for decision-makers.</p>
+          <div class="case-section-label" style="margin-top:20px;">Solution</div>
+          <p class="case-text">A command-center web system with live risk mapping, incident reporting, evacuation
+            tracking, SMS broadcast alerts, and resource inventory management — giving LGU officers a single pane of
+            glass during emergencies.</p>
+          <div class="case-pills">
+            <span class="ptag blue">PHP</span>
+            <span class="ptag accent">HTML</span>
+            <span class="ptag">CSS</span>
+            <span class="ptag blue">JavaScript</span>
+          </div>
+          <a href="#contact" class="project-link" style="margin-top:20px;display:inline-flex;">Discuss →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="reveal">
+      <div class="section-eyebrow">03 — How I Work</div>
+      <h2 class="display" style="margin-top:10px;">My Design &<br><em>Dev Process</em></h2>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="process-num">01</div>
+        <span class="process-icon">🔍</span>
+        <h3>Research & Define</h3>
+        <p>Understand users, stakeholders, and constraints before writing a single line of code or sketch.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">02</div>
+        <span class="process-icon">🗺️</span>
+        <h3>Architect & Wireframe</h3>
+        <p>Map data flows, API contracts, and user journeys simultaneously — backend logic informs UI structure.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">03</div>
+        <span class="process-icon">⚙️</span>
+        <h3>Build & Integrate</h3>
+        <p>Develop backend systems and frontend interfaces in parallel for tight integration and consistent behavior.
+        </p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">04</div>
+        <span class="process-icon">🔁</span>
+        <h3>Test & Iterate</h3>
+        <p>Usability testing, model evaluation, and performance profiling. Continuous improvement is built in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="reveal">
+      <div class="section-eyebrow">04 — Credentials</div>
+      <h2 class="display" style="margin-top:10px;">Certifications</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-logo">📋</div>
+        <div class="cert-info">
+          <div class="cert-name">PMI Project Management Ready™</div>
+          <div class="cert-meta">Project Management Institute <span>·</span> Mar 2025</div>
+        </div>
+        <div class="cert-badge">PMI</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-logo">🐍</div>
+        <div class="cert-info">
+          <div class="cert-name">IT Specialist — Python</div>
+          <div class="cert-meta">Certiport <span>·</span> Jul 2024</div>
+        </div>
+        <div class="cert-badge">Certiport</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-logo">🌐</div>
+        <div class="cert-info">
+          <div class="cert-name">DevNet Associate</div>
+          <div class="cert-meta">Cisco <span>·</span> Jan 2024</div>
+        </div>
+        <div class="cert-badge">Cisco</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-logo">🔗</div>
+        <div class="cert-info">
+          <div class="cert-name">CCNA: Introduction to Networks</div>
+          <div class="cert-meta">Cisco <span>·</span> Jul 2023</div>
+        </div>
+        <div class="cert-badge">Cisco</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="reveal">
+      <div class="section-eyebrow">05 — Background</div>
+      <h2 class="display" style="margin-top:10px;">Education &<br><em>Organizations</em></h2>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-item reveal">
+        <div class="edu-period">2022 — 2027</div>
+        <div class="edu-details">
+          <div class="edu-school">FEU Institute of Technology</div>
+          <div class="edu-degree">B.S. Computer Science — Software Engineering Specialization</div>
+          <span class="edu-strand">📍 Manila, Philippines</span>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-period">2022 — 2025</div>
+        <div class="edu-details">
+          <div class="edu-school">Association for Computing Machinery</div>
+          <div class="edu-degree">FEU Tech Student Chapter — Active Member</div>
+          <span class="edu-strand">World's largest computing professional society</span>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-period">2020 — 2022</div>
+        <div class="edu-details">
+          <div class="edu-school">World Citi Colleges</div>
+          <div class="edu-degree">STEM Strand — Science, Technology, Engineering & Mathematics</div>
+          <span class="edu-strand">📍 Quezon City, Philippines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-eyebrow reveal">06 — Let's Connect</div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-big">Got a project<br>in <em>mind?</em></div>
+        <p class="contact-sub">
+          I'm open to internships, freelance work, and collaborative builds —
+          whether it's a backend system, an AI integration, or a full product
+          from wireframe to deployment. Based in Quezon City, PH.
+        </p>
+        <a href="mailto:marcgabrielybay@gmail.com" class="btn-solid" style="background: var(--accent);">
+          Send an Email ↗
+        </a>
+      </div>
+
+      <div class="contact-cards reveal">
+        <a href="mailto:marcgabrielybay@gmail.com" class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-val">marcgabrielybay@gmail.com</div>
+          </div>
+          <div class="contact-card-arrow">→</div>
+        </a>
+        <a href="#" class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Location</div>
+            <div class="contact-card-val">Quezon City, Philippines</div>
+          </div>
+          <div class="contact-card-arrow">→</div>
+        </a>
+        <a href="#" class="contact-card">
+          <div class="contact-card-icon">🎓</div>
+          <div>
+            <div class="contact-card-label">Institution</div>
+            <div class="contact-card-val">FEU Institute of Technology</div>
+          </div>
+          <div class="contact-card-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span class="f-accent">Marc Gabriel Ybay</span>. All rights reserved.</p>
+    <p>Backend & UI/UX Developer · Quezon City, PH</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+
+    document.querySelectorAll('a, button, .skill-card, .process-card, .cert-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '18px';
+        cursor.style.height = '18px';
+        ring.style.width = '52px';
+        ring.style.height = '52px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px';
+        cursor.style.height = '10px';
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
